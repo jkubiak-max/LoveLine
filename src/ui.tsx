@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { plateStyle } from "./fleece";
+import { materialClass, plateStyle } from "./fleece";
 import { iconFile, iconUrl, type IconSet, type Metal } from "./look";
 import { playMaterial, type Material } from "./sound";
 import type { Slot, Theme } from "./types";
@@ -47,7 +47,7 @@ export function Plate({
 }) {
   const plate = plateStyle(theme, shape, slot);
   return (
-    <div className={`fl ${className}`} style={{ ...plate, ...style }}>
+    <div className={`fl ${materialClass(theme, slot)} ${className}`} style={{ ...plate, ...style }}>
       {children}
     </div>
   );
@@ -85,12 +85,13 @@ export function Press({
   const ref = useRef<HTMLButtonElement>(null);
   const plate = plateStyle(theme, shape, slot);
   const charm = charmSound ?? true;
+  const mat = materialClass(theme, slot);
   return (
     <button
       ref={ref}
       type={type}
       aria-label={ariaLabel}
-      className={`fl press ${className}`}
+      className={`fl press ${mat} ${className}`}
       style={{ ...plate, ...style }}
       onPointerDown={(e) => {
         const el = ref.current;

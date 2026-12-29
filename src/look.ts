@@ -1,4 +1,5 @@
 import { THEME_MAP, inkFor, lum } from "./fleece";
+import { liftHex, napTexture, shadeHex } from "./texture";
 import type { Slot, Theme } from "./types";
 
 export type ColorThemeId =
@@ -107,12 +108,12 @@ function loadImg(src: string) {
 }
 
 function darkTokens(base: Theme, gem: string): Theme {
-  const warm = lum(base.tray) > 0.35;
-  const chrome: Slot = warm ? ["#2e2420", "felt"] : ["#1a1614", "felt"];
+  const tray = shadeHex(base.tray, lum(base.tray) > 0.45 ? 0.28 : 0.62);
+  const chrome: Slot = [liftHex(tray, 0.16), "felt"];
   return {
     ...base,
     dark: true,
-    tray: "#16110f",
+    tray,
     ink: "#f0d2b4",
     onTray: "#f0d2b4",
     titleTray: "#f0d2b4",
@@ -133,25 +134,18 @@ function darkTokens(base: Theme, gem: string): Theme {
 }
 
 export async function trayUrl(themeKey: string, darken: boolean) {
-  const key = themeKey + (darken ? "-dark" : "");
+  const key = themeKey + (darken ? "-dark" : "") + "-v2";
   if (trayCache[key]) return trayCache[key];
-  const src = `/assets/trays/${themeKey}.webp`;
-  if (!darken) return (trayCache[key] = src);
-  const img = await loadImg(src);
-  const c = document.createElement("canvas");
-  c.width = img.width;
-  c.height = img.height;
-  const x = c.getContext("2d")!;
-  x.drawImage(img, 0, 0);
-  const data = x.getImageData(0, 0, c.width, c.height);
-  const d = data.data;
-  for (let i = 0; i < d.length; i += 4) {
-    d[i] = d[i] * 0.28;
-    d[i + 1] = d[i + 1] * 0.24;
-    d[i + 2] = d[i + 2] * 0.26;
-  }
-  x.putImageData(data, 0, 0);
-  return (trayCache[key] = c.toDataURL("image/webp", 0.86));
+  const theme = THEME_MAP[themeKey];
+  const color = darken ? shadeHex(theme.tray, lum(theme.tray) > 0.45 ? 0.28 : 0.55) : theme.tray;
+  return (trayCache[key] = color);
+}
+
+export function swatchPair(themeId: string) {
+  const family = COLOR_THEMES.find((t) => t.id === themeId) || COLOR_THEMES[0];
+  const light = THEME_MAP[family.light].tray;
+  const dark = family.dark ? THEME_MAP[family.dark].tray : shadeHex(light, lum(light) > 0.45 ? 0.32 : 0.62);
+  return { light, dark: lum(dark) < 0.12 ? shadeHex(family.gem, 0.45) : dark };
 }
 
 export function resolveTheme(themeId: string, mode: Mode): { theme: Theme; trayKey: string; darkenTray: boolean; gem: string; family: (typeof COLOR_THEMES)[number] } {
@@ -222,7 +216,10 @@ export function iconFile(iconSet: IconSet, key: string) {
 
 export function applyLookVars(el: HTMLElement, theme: Theme, tray: string, iconSet: IconSet) {
   const dk = !!theme.dark || lum(theme.tray) < 0.3;
-  el.style.backgroundImage = `url(${tray})`;
+  el.style.backgroundColor = tray.startsWith("#") ? tray : theme.tray;
+  el.style.backgroundImage = `linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,0) 38%, rgba(0,0,0,.10)), url(${napTexture()})`;
+  el.style.backgroundSize = "auto, 128px 128px";
+  el.style.backgroundBlendMode = "soft-light, overlay";
   el.style.setProperty("--ink", theme.ink);
   el.style.setProperty("--acc", theme.acc);
   el.style.setProperty("--ot", theme.onTray);

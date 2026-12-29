@@ -19,7 +19,7 @@ import {
   type ToolId,
 } from "./data";
 import { prepareFleece } from "./fleece";
-import { COLOR_THEMES, applyLookVars, resolveTheme, trayUrl, type IconSet, type Metal, type Mode } from "./look";
+import { COLOR_THEMES, applyLookVars, resolveTheme, swatchPair, trayUrl, type IconSet, type Metal, type Mode } from "./look";
 import { clearState, loadState, msg, saveState, uid } from "./store";
 import type { AppState, Brought, ChatMsg, Closeness, Recap, Stage } from "./types";
 import { Example, Icon, Plate, Press, Sheet, useToast } from "./ui";
@@ -491,7 +491,7 @@ export default function App() {
               ["journey", "Journey", "d4"],
             ] as const
           ).map(([id, label, ic]) => (
-            <button key={id} type="button" className="tab press" onClick={() => go(id)}>
+            <button key={id} type="button" className={`tab press ${view === id || (id === "chat" && view === "chat") ? "on" : ""}`} onClick={() => go(id)}>
               {view === id || (id === "chat" && view === "chat") ? <span className="fl bg" style={{ background: theme.act[0] }} /> : null}
               {icon(ic)}
               <span>{label}</span>
@@ -828,13 +828,7 @@ function ChatPane({
   }, [messages.length]);
   return (
     <>
-      <Plate theme={theme} shape="strip" className="chead">
-        {icon("logo")}
-        <div className="t" style={{ flex: 1 }}>
-          <b>{title}</b>
-          <span>{subtitle} · private</span>
-        </div>
-      </Plate>
+      <div className="chatmeta">{subtitle} · private</div>
       {!state.onboardingDone && (
         <Plate theme={theme} shape="panel" className="panel">
           <span className="private">Optional · skippable</span>
@@ -931,7 +925,7 @@ function ChatPane({
       >
         <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Message…" />
         <Press {...press} shape="round" className="rb" ariaLabel="Dictation" onClick={() => setDraft(draft || "I want to talk about how this week felt.")}>
-          ⌕
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
         </Press>
         <Press {...press} shape="round" slot={theme.cta} className="rb" type="submit" ariaLabel="Send">
           ↑
@@ -1034,15 +1028,9 @@ function CouplePane({
   const topic = TOPICS.find((t) => t.id === topicId);
   return (
     <>
-      <Plate theme={theme} shape="strip" className="chead">
-        {icon("c1")}
-        <div style={{ flex: 1 }}>
-          <b>{topic ? topic.name : "Couple Meeting"}</b>
-          <span>
-            {state.couplePaused ? "Paused" : state.coupleTurn === "me" ? "Your turn" : `${state.partnerName}'s turn`} · shared
-          </span>
-        </div>
-      </Plate>
+      <div className="chatmeta">
+        {topic ? topic.name : "Couple Meeting"} · {state.couplePaused ? "Paused" : state.coupleTurn === "me" ? "Your turn" : `${state.partnerName}'s turn`} · shared
+      </div>
       {topic && (
         <Plate theme={theme} shape="panel" className="panel">
           <span className="private">One topic this sitting</span>
@@ -2051,22 +2039,18 @@ function Settings({
         <Press {...press} shape="small" className="sm" onClick={() => patch({ consentSensitive: false })}>
           Withdraw consent
         </Press>
-        <Press {...press} shape="row" className="row" onClick={onDownload}>
-          <span className="grow">Download my data</span>
-        </Press>
-        <Press {...press} shape="row" className="row" onClick={onDelete}>
-          <span className="grow">Delete account and data</span>
-        </Press>
-        <Press {...press} shape="row" className="row" onClick={onPrivacy}>
-          <span className="grow">Privacy</span>
-        </Press>
-        <Press {...press} shape="row" className="row" onClick={onTerms}>
-          <span className="grow">Terms</span>
-        </Press>
-        <label className="check">
-          <input type="checkbox" checked={state.sound} onChange={(e) => patch({ sound: e.target.checked })} />
-          Press sounds
-        </label>
+        <div className="list fl mat-felt" style={{ background: theme.chrome[0], color: theme.ink }}>
+          <button type="button" onClick={onDownload}>Download my data <span className="chev">›</span></button>
+          <button type="button" className="danger" onClick={onDelete}>Delete account and data <span className="chev">›</span></button>
+          <button type="button" onClick={onPrivacy}>Privacy <span className="chev">›</span></button>
+          <button type="button" onClick={onTerms}>Terms <span className="chev">›</span></button>
+        </div>
+        <div className="check">
+          <span>Press sounds</span>
+          <button type="button" className={`sw ${state.sound ? "on" : ""}`} aria-pressed={state.sound} aria-label="Press sounds" onClick={() => patch({ sound: !state.sound })}>
+            <i />
+          </button>
+        </div>
         <Press {...press} shape="small" className="sm" onClick={() => patch({ signedIn: !state.signedIn })}>
           {state.signedIn ? "Signed in (demo)" : "Continue as guest"}
         </Press>
@@ -2092,23 +2076,26 @@ function LookPicker({
     <Plate theme={theme} shape="panel" className="panel">
       <h3>Color theme</h3>
       <p className="muted">A visual style choice. Any theme can sit with any icon set.</p>
-      <div className="modepick">
+      <div className="seg">
         {(["light", "dark"] as Mode[]).map((m) => (
-          <Press key={m} {...press} shape="pill" slot={state.mode === m ? theme.cta : theme.chrome} className="pill" onClick={() => patch({ mode: m })}>
+          <Press key={m} {...press} shape="small" slot={state.mode === m ? theme.cta : theme.chrome} className="sm" onClick={() => patch({ mode: m })}>
             {m === "light" ? "Light" : "Dark"}
           </Press>
         ))}
       </div>
       <div className="swatches">
-        {COLOR_THEMES.map((t) => (
-          <button key={t.id} type="button" className={`swatch press ${state.themeId === t.id ? "on" : ""}`} onClick={() => patch({ themeId: t.id })}>
-            <i style={{ backgroundImage: `url(/assets/trays/${state.mode === "dark" && t.dark ? t.dark : t.light}.webp)` }} />
-            {t.name}
-          </button>
-        ))}
+        {COLOR_THEMES.map((t) => {
+          const pair = swatchPair(t.id);
+          return (
+            <button key={t.id} type="button" className={`swatch press ${state.themeId === t.id ? "on" : ""}`} onClick={() => patch({ themeId: t.id })}>
+              <i style={{ background: `linear-gradient(135deg, ${pair.light} 50%, ${pair.dark} 50%)` }} />
+              {t.name}
+            </button>
+          );
+        })}
       </div>
       <h3>Icon set</h3>
-      <div className="iconpick">
+      <div className="seg3">
         {(
           [
             ["charms", "Charms"],
@@ -2116,15 +2103,15 @@ function LookPicker({
             ["cufflinks", "Cufflinks"],
           ] as [IconSet, string][]
         ).map(([id, label]) => (
-          <Press key={id} {...press} shape="pill" slot={state.iconSet === id ? theme.cta : theme.chrome} className="pill" onClick={() => patch({ iconSet: id })}>
+          <Press key={id} {...press} shape="small" slot={state.iconSet === id ? theme.cta : theme.chrome} className="sm" onClick={() => patch({ iconSet: id })}>
             {label}
           </Press>
         ))}
       </div>
       {state.iconSet === "charms" && (
-        <div className="modepick">
+        <div className="seg">
           {(["silver", "gold"] as Metal[]).map((m) => (
-            <Press key={m} {...press} shape="pill" slot={state.metal === m ? theme.cta : theme.chrome} className="pill" onClick={() => patch({ metal: m })}>
+            <Press key={m} {...press} shape="small" slot={state.metal === m ? theme.cta : theme.chrome} className="sm" onClick={() => patch({ metal: m })}>
               {m === "silver" ? "Silver" : "Gold"}
             </Press>
           ))}

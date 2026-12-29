@@ -72,6 +72,9 @@ function loadImg(src: string) {
 
 export async function prepareFleece() {
   if (ready) return;
+  ready = true;
+  return;
+  if (ready) return;
   await Promise.all(
     PLATE_FILES.map(async (k) => {
       const i = await loadImg(`/assets/plates/${k}.webp`);
@@ -139,13 +142,17 @@ export function inkFor(theme: Theme, slot: Slot) {
 
 export function plateStyle(theme: Theme, shape: string, slot?: Slot) {
   const use = slot || theme.chrome;
-  const map = SHAPES[shape] || SHAPES.panel;
-  const file = map[use[1]] || map.felt || Object.values(map)[0];
-  const url = tinted(file, use[0], use[1]);
+  void shape;
   return {
-    backgroundImage: url ? `url(${url})` : undefined,
+    backgroundColor: use[0],
     color: inkFor(theme, use),
-  } as const;
+    ["--mat" as string]: use[1],
+  };
+}
+
+export function materialClass(theme: Theme, slot?: Slot) {
+  const use = slot || theme.chrome;
+  return `mat-${use[1]}`;
 }
 
 export function iconSrc(theme: Theme, key: string) {
