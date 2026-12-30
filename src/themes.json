@@ -1,0 +1,894 @@
+[
+  {
+    "id": "rose",
+    "name": "Rose-Coral Bright",
+    "who": "her",
+    "tray": "#d4505c",
+    "ink": "#6e1f2e",
+    "onTray": "#fff1e8",
+    "titleTray": "#3e0a18",
+    "acc": "#e24e28",
+    "chrome": [
+      "#ecd0b8",
+      "felt"
+    ],
+    "pulse": [
+      "#ecd0b8",
+      "felt"
+    ],
+    "homePulse": [
+      "#f0b090",
+      "felt"
+    ],
+    "chip": [
+      "#ecd0b8",
+      "felt"
+    ],
+    "hero": [
+      "#ecd0b8",
+      "felt"
+    ],
+    "cta": [
+      "#f05a32",
+      "gloss"
+    ],
+    "inv": [
+      "#ee5630",
+      "gloss"
+    ],
+    "act": [
+      "#c9505c",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#ecd0b8",
+        "felt"
+      ],
+      [
+        "#f09c6a",
+        "felt"
+      ],
+      [
+        "#ee9a70",
+        "quilt"
+      ],
+      [
+        "#f09c6a",
+        "felt"
+      ]
+    ],
+    "pills": [
+      [
+        "#ecd0b8",
+        "felt"
+      ],
+      [
+        "#f0b090",
+        "felt"
+      ],
+      [
+        "#ecd0b8",
+        "felt"
+      ],
+      [
+        "#f0b090",
+        "felt"
+      ]
+    ],
+    "ta": "#3e0a18"
+  },
+  {
+    "id": "chan",
+    "name": "Chantilly-Blush Quilted",
+    "who": "her",
+    "tray": "#dcb8a6",
+    "ink": "#6e2a33",
+    "onTray": "#6e2a33",
+    "titleTray": "#6e2a33",
+    "acc": "#b23a4c",
+    "chrome": [
+      "#efd6c2",
+      "felt"
+    ],
+    "pulse": [
+      "#efd6c2",
+      "quilt"
+    ],
+    "homePulse": [
+      "#efd6c2",
+      "quilt"
+    ],
+    "chip": [
+      "#f0d8c4",
+      "felt"
+    ],
+    "hero": [
+      "#f0d8c4",
+      "quilt"
+    ],
+    "cta": [
+      "#ee5530",
+      "gloss"
+    ],
+    "inv": [
+      "#ee5530",
+      "gloss"
+    ],
+    "act": [
+      "#c85e66",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#eea6a2",
+        "quilt"
+      ],
+      [
+        "#f1dccb",
+        "quilt"
+      ],
+      [
+        "#f1dccb",
+        "quilt"
+      ],
+      [
+        "#eea6a2",
+        "quilt"
+      ]
+    ],
+    "pills": [
+      [
+        "#f0d8c4",
+        "felt"
+      ],
+      [
+        "#eea6a2",
+        "felt"
+      ],
+      [
+        "#f0d8c4",
+        "felt"
+      ],
+      [
+        "#eea6a2",
+        "felt"
+      ]
+    ],
+    "ta": "#a8304a"
+  },
+  {
+    "id": "flam",
+    "name": "Flamingo-Lemon Quilted",
+    "who": "her",
+    "tray": "#d86a6e",
+    "ink": "#6e2230",
+    "onTray": "#fff3ec",
+    "titleTray": "#3e0816",
+    "acc": "#c0304e",
+    "chrome": [
+      "#f0c4b6",
+      "felt"
+    ],
+    "pulse": [
+      "#f0c4b6",
+      "quilt"
+    ],
+    "homePulse": [
+      "#f0c4b6",
+      "quilt"
+    ],
+    "chip": [
+      "#f2c6b8",
+      "felt"
+    ],
+    "hero": [
+      "#f2d6c6",
+      "quilt"
+    ],
+    "cta": [
+      "#f05634",
+      "gloss"
+    ],
+    "inv": [
+      "#f05634",
+      "gloss"
+    ],
+    "act": [
+      "#cf5a68",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#f2d6c6",
+        "quilt"
+      ],
+      [
+        "#f8cc7e",
+        "quilt"
+      ],
+      [
+        "#f0a48c",
+        "quilt"
+      ],
+      [
+        "#f2d6c6",
+        "quilt"
+      ]
+    ],
+    "pills": [
+      [
+        "#f2d6c6",
+        "felt"
+      ],
+      [
+        "#f8cc7e",
+        "felt"
+      ],
+      [
+        "#f2d6c6",
+        "felt"
+      ],
+      [
+        "#f0a48c",
+        "felt"
+      ]
+    ],
+    "ta": "#4a0a1c"
+  },
+  {
+    "id": "peri",
+    "name": "Periwinkle-Rose",
+    "who": "her",
+    "tray": "#8f8bc4",
+    "ink": "#4e2440",
+    "onTray": "#ffffff",
+    "titleTray": "#2a1030",
+    "acc": "#b02a5e",
+    "chrome": [
+      "#ecd2c0",
+      "felt"
+    ],
+    "pulse": [
+      "#ecd2c0",
+      "felt"
+    ],
+    "homePulse": [
+      "#ecd2c0",
+      "felt"
+    ],
+    "chip": [
+      "#ecd2c0",
+      "felt"
+    ],
+    "hero": [
+      "#ecd2c0",
+      "felt"
+    ],
+    "cta": [
+      "#c4306a",
+      "gloss"
+    ],
+    "inv": [
+      "#c4306a",
+      "gloss"
+    ],
+    "act": [
+      "#b83a64",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#ecd2c0",
+        "felt"
+      ],
+      [
+        "#eea4ac",
+        "felt"
+      ],
+      [
+        "#eea4ac",
+        "quilt"
+      ],
+      [
+        "#eea4ac",
+        "felt"
+      ]
+    ],
+    "pills": [
+      [
+        "#ecd2c0",
+        "felt"
+      ],
+      [
+        "#eea4ac",
+        "felt"
+      ],
+      [
+        "#ecd2c0",
+        "felt"
+      ],
+      [
+        "#eea4ac",
+        "felt"
+      ]
+    ],
+    "ta": "#2a1030"
+  },
+  {
+    "id": "apri",
+    "name": "Apricot-Pistachio",
+    "who": "her",
+    "tray": "#e48a5a",
+    "ink": "#5e2a1e",
+    "onTray": "#fff6ec",
+    "titleTray": "#3a1408",
+    "acc": "#c24a32",
+    "chrome": [
+      "#f2d4b6",
+      "felt"
+    ],
+    "pulse": [
+      "#f2d4b6",
+      "felt"
+    ],
+    "homePulse": [
+      "#f2d4b6",
+      "felt"
+    ],
+    "chip": [
+      "#f2d4b6",
+      "felt"
+    ],
+    "hero": [
+      "#f2d4b6",
+      "felt"
+    ],
+    "cta": [
+      "#f06028",
+      "gloss"
+    ],
+    "inv": [
+      "#f06028",
+      "gloss"
+    ],
+    "act": [
+      "#d4644e",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#f2d4b6",
+        "felt"
+      ],
+      [
+        "#cfc394",
+        "felt"
+      ],
+      [
+        "#f4a676",
+        "quilt"
+      ],
+      [
+        "#f2d4b6",
+        "felt"
+      ]
+    ],
+    "pills": [
+      [
+        "#f2d4b6",
+        "felt"
+      ],
+      [
+        "#cfc394",
+        "felt"
+      ],
+      [
+        "#f2d4b6",
+        "felt"
+      ],
+      [
+        "#f4a676",
+        "felt"
+      ]
+    ],
+    "icons": {
+      "c3": "her-red"
+    },
+    "ta": "#3a1408"
+  },
+  {
+    "id": "aqua",
+    "name": "Aqua-Mint Quilted",
+    "who": "her",
+    "tray": "#86c2bb",
+    "ink": "#6a2a38",
+    "onTray": "#3e1a26",
+    "titleTray": "#5a1e30",
+    "acc": "#c02e58",
+    "chrome": [
+      "#eedcc8",
+      "felt"
+    ],
+    "pulse": [
+      "#eedcc8",
+      "felt"
+    ],
+    "homePulse": [
+      "#eedcc8",
+      "felt"
+    ],
+    "chip": [
+      "#eedcc8",
+      "felt"
+    ],
+    "hero": [
+      "#f8c8b8",
+      "quilt"
+    ],
+    "cta": [
+      "#d4446a",
+      "gloss"
+    ],
+    "inv": [
+      "#d4446a",
+      "gloss"
+    ],
+    "act": [
+      "#c84e64",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#f8c4b4",
+        "quilt"
+      ],
+      [
+        "#f8c4b4",
+        "quilt"
+      ],
+      [
+        "#f8c4b4",
+        "quilt"
+      ],
+      [
+        "#f8c4b4",
+        "quilt"
+      ]
+    ],
+    "pills": [
+      [
+        "#eedcc8",
+        "felt"
+      ],
+      [
+        "#f8c4b4",
+        "felt"
+      ],
+      [
+        "#eedcc8",
+        "felt"
+      ],
+      [
+        "#f8c4b4",
+        "felt"
+      ]
+    ],
+    "icons": {
+      "c3": "her-aqua"
+    },
+    "ta": "#8a1a40"
+  },
+  {
+    "id": "plum",
+    "name": "Midnight Plum Dark",
+    "who": "her",
+    "dark": true,
+    "tray": "#140812",
+    "ink": "#f0d2b4",
+    "onTray": "#f0d2b4",
+    "titleTray": "#f0d2b4",
+    "acc": "#e8a08a",
+    "chrome": [
+      "#2e1828",
+      "felt"
+    ],
+    "pulse": [
+      "#2e1828",
+      "felt"
+    ],
+    "homePulse": [
+      "#2e1828",
+      "felt"
+    ],
+    "chip": [
+      "#2e1828",
+      "felt"
+    ],
+    "hero": [
+      "#2e1828",
+      "quilt"
+    ],
+    "cta": [
+      "#e85a38",
+      "gloss"
+    ],
+    "inv": [
+      "#b83e5e",
+      "gloss"
+    ],
+    "act": [
+      "#9a5a62",
+      "felt"
+    ],
+    "cards": [
+      [
+        "#2e1828",
+        "felt"
+      ],
+      [
+        "#2e1828",
+        "felt"
+      ],
+      [
+        "#2e1828",
+        "quilt"
+      ],
+      [
+        "#2e1828",
+        "felt"
+      ]
+    ],
+    "pills": [
+      [
+        "#2e1828",
+        "felt"
+      ],
+      [
+        "#2e1828",
+        "felt"
+      ],
+      [
+        "#2e1828",
+        "felt"
+      ],
+      [
+        "#2e1828",
+        "felt"
+      ]
+    ],
+    "icons": {
+      "d1": "her-pave",
+      "pulse": "her-pave"
+    },
+    "ta": "#f0b0a0"
+  },
+  {
+    "id": "cobalt",
+    "name": "Royal Cobalt Bright",
+    "who": "him",
+    "tray": "#0c2a66",
+    "ink": "#2a2018",
+    "onTray": "#f0d8bc",
+    "titleTray": "#f0d8bc",
+    "acc": "#d07a3a",
+    "chrome": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "pulse": [
+      "#1a3470",
+      "felt"
+    ],
+    "homePulse": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "chip": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "hero": [
+      "#1a3470",
+      "quilt"
+    ],
+    "cta": [
+      "#b87246",
+      "cu"
+    ],
+    "inv": [
+      "#b06a3c",
+      "cu"
+    ],
+    "act": [
+      "#b06a40",
+      "cu"
+    ],
+    "cards": [
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#1a3470",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#b06a40",
+        "cu"
+      ]
+    ],
+    "pills": [
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ]
+    ],
+    "ta": "#f0a060"
+  },
+  {
+    "id": "sand",
+    "name": "Sand-Cobalt Bright",
+    "who": "him",
+    "tray": "#e0c8ae",
+    "ink": "#1c2a4e",
+    "onTray": "#1c2a4e",
+    "titleTray": "#1c2a4e",
+    "acc": "#b0602c",
+    "chrome": [
+      "#e8d2ba",
+      "felt"
+    ],
+    "pulse": [
+      "#e8d2ba",
+      "felt"
+    ],
+    "homePulse": [
+      "#e8d2ba",
+      "felt"
+    ],
+    "chip": [
+      "#e8d2ba",
+      "felt"
+    ],
+    "hero": [
+      "#e8d2ba",
+      "quilt"
+    ],
+    "cta": [
+      "#e86a28",
+      "cu"
+    ],
+    "inv": [
+      "#e06424",
+      "cu"
+    ],
+    "act": [
+      "#b87244",
+      "cu"
+    ],
+    "cards": [
+      [
+        "#e8d2ba",
+        "felt"
+      ],
+      [
+        "#1e3670",
+        "felt"
+      ],
+      [
+        "#e8d2ba",
+        "felt"
+      ],
+      [
+        "#1e3670",
+        "felt"
+      ]
+    ],
+    "pills": [
+      [
+        "#e8d2ba",
+        "felt"
+      ],
+      [
+        "#e8d2ba",
+        "felt"
+      ],
+      [
+        "#e8d2ba",
+        "felt"
+      ],
+      [
+        "#e8d2ba",
+        "felt"
+      ]
+    ],
+    "icons": {
+      "c4": "him-bronze"
+    },
+    "ta": "#a85a28"
+  },
+  {
+    "id": "green",
+    "name": "British Racing Green",
+    "who": "him",
+    "tray": "#0e3a24",
+    "ink": "#2a2418",
+    "onTray": "#f0dcc0",
+    "titleTray": "#f0dcc0",
+    "acc": "#d08a44",
+    "chrome": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "pulse": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "homePulse": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "chip": [
+      "#dcc2a8",
+      "felt"
+    ],
+    "hero": [
+      "#174a30",
+      "quilt"
+    ],
+    "cta": [
+      "#b07044",
+      "cu"
+    ],
+    "inv": [
+      "#a86a42",
+      "cu"
+    ],
+    "act": [
+      "#a86a42",
+      "cu"
+    ],
+    "cards": [
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#a86a42",
+        "cu"
+      ]
+    ],
+    "pills": [
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ],
+      [
+        "#dcc2a8",
+        "felt"
+      ]
+    ],
+    "icons": {
+      "c2": "him-green",
+      "d1": "him-gd1",
+      "d2": "him-gd2"
+    },
+    "ta": "#f0b070"
+  },
+  {
+    "id": "esp",
+    "name": "Roasted Espresso Dark",
+    "who": "him",
+    "dark": true,
+    "tray": "#160c0b",
+    "ink": "#f0d0a8",
+    "onTray": "#f0d0a8",
+    "titleTray": "#f0d0a8",
+    "acc": "#e08a48",
+    "chrome": [
+      "#2e2522",
+      "felt"
+    ],
+    "pulse": [
+      "#2e2522",
+      "felt"
+    ],
+    "homePulse": [
+      "#2e2522",
+      "felt"
+    ],
+    "chip": [
+      "#2e2522",
+      "felt"
+    ],
+    "hero": [
+      "#2e2522",
+      "quilt"
+    ],
+    "cta": [
+      "#e07030",
+      "cu"
+    ],
+    "inv": [
+      "#b0602c",
+      "cu"
+    ],
+    "act": [
+      "#b06a38",
+      "cu"
+    ],
+    "cards": [
+      [
+        "#2e2522",
+        "felt"
+      ],
+      [
+        "#2e2522",
+        "felt"
+      ],
+      [
+        "#2e2522",
+        "felt"
+      ],
+      [
+        "#2e2522",
+        "felt"
+      ]
+    ],
+    "pills": [
+      [
+        "#2e2522",
+        "felt"
+      ],
+      [
+        "#2e2522",
+        "felt"
+      ],
+      [
+        "#2e2522",
+        "felt"
+      ],
+      [
+        "#2e2522",
+        "felt"
+      ]
+    ],
+    "icons": {
+      "c2": "him-glow"
+    },
+    "ta": "#f0a060"
+  }
+]
