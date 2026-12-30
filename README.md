@@ -24,13 +24,13 @@ npm run preview
 |---|---|
 | First use | 18+ confirmation, AI transparency note, separate unticked sensitive-data consent, then a look picker |
 | Home | Start talking, four chips, partner invite, optional journey card, Tools tray |
-| Talk | One main chat, skippable 3-step onboarding, starters, Save / Use this / Bring it to my partner |
+| Talk | One main chat, skippable 3-step onboarding, starters, portraits, a plus menu for a photo, starter, or saved item, Save / Use this / Bring it to my partner |
 | Together | Shared space, Couple Meeting, agreements, Weekly Check-In, Eight Conversation Topics |
 | Couple Meeting | Turn-taking chat, pause, skip turn, end-of-conversation recap |
 | Tools tray | All kept and new tools |
 | Journey | Private / Shared switch, Personal Love Line, Couple Love Line |
 | Private journey | What I Want → The Mirror → The Pattern → The Practice → The Connection |
-| Settings | Starting point, color theme, light/dark, icon set, language, consent, download, delete |
+| Settings | Starting point, portrait, color theme, light/dark, icon set, language, consent, download, delete |
 | Help sheet | Quick Exit, Safety Pause, country picker, helplines |
 
 Guest solo chat works without sign-in. “Private first. Together by choice.” stays visible on Home, Talk, and the Journey switch.

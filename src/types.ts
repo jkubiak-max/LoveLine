@@ -57,10 +57,13 @@ export type Screen =
   | "journey-step"
   | "tool";
 
+export type PortraitId = "woman" | "man";
+
 export type ChatMsg = {
   id: string;
   from: "me" | "them" | "partner";
   text: string;
+  photo?: string;
   safety?: boolean;
   saved?: boolean;
 };
@@ -123,6 +126,7 @@ export type AppState = {
   mode: "light" | "dark";
   iconSet: "charms" | "watch" | "cufflinks";
   metal: "silver" | "gold";
+  portrait: PortraitId;
   lookChosen: boolean;
   sound: boolean;
   haptic: boolean;

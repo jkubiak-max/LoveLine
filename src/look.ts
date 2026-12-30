@@ -23,13 +23,13 @@ export const COLOR_THEMES: {
   dark?: string;
   gem: string;
 }[] = [
-  { id: "rose", name: "Rose coral", light: "rose", dark: "plum", gem: "#c43b55" },
-  { id: "blush", name: "Chantilly blush", light: "chan", gem: "#b23a4c" },
-  { id: "flamingo", name: "Flamingo lemon", light: "flam", gem: "#c0304e" },
+  { id: "rose", name: "Rose coral", light: "rose", dark: "plum", gem: "#f05a32" },
+  { id: "blush", name: "Chantilly blush", light: "chan", gem: "#e24a38" },
+  { id: "flamingo", name: "Flamingo lemon", light: "flam", gem: "#ef4e36" },
   { id: "periwinkle", name: "Periwinkle", light: "peri", gem: "#6a64b0" },
-  { id: "apricot", name: "Apricot pistachio", light: "apri", gem: "#c24a32" },
+  { id: "apricot", name: "Apricot pistachio", light: "apri", gem: "#f05a28" },
   { id: "aqua", name: "Aqua mint", light: "aqua", gem: "#2c8d84" },
-  { id: "sand", name: "Sand", light: "sand", dark: "esp", gem: "#b0602c" },
+  { id: "sand", name: "Sand", light: "sand", dark: "esp", gem: "#e06a28" },
   { id: "cobalt", name: "Cobalt", light: "cobalt", gem: "#1e4ea0" },
   { id: "green", name: "Racing green", light: "green", gem: "#1a6a40" },
 ];

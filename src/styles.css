@@ -159,13 +159,19 @@ em{font-family:SerifI,Georgia,serif;font-style:italic;color:var(--ta,var(--acc))
 
 .chatmeta{flex:none;padding:0 4px 8px;font-size:12px;font-weight:700;color:var(--ot)}
 .msgs{flex:1;overflow:auto;padding:8px 2px;display:flex;flex-direction:column;gap:10px}
-.bub{max-width:86%;padding:12px 14px;font-size:15px;line-height:1.38;align-self:flex-start;position:relative;isolation:isolate;color:#4a1e2a;border-radius:16px 16px 16px 8px;
+.msgrow{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.msgrow.me{flex-direction:row-reverse}
+.face{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 1px 2px rgba(40,10,14,.22), inset 0 0 0 1px rgba(255,255,255,.45)}
+.face.badge{display:grid;place-items:center;background:linear-gradient(165deg,#fff8f2,#f3d7c4);overflow:hidden}
+.face.badge img{width:20px;height:20px;object-fit:contain}
+.bub{max-width:78%;padding:12px 14px;font-size:15px;line-height:1.38;align-self:flex-start;position:relative;isolation:isolate;color:#4a1e2a;border-radius:16px 16px 16px 8px;
  background:linear-gradient(165deg,#fffdfa 0%,#fbf2e8 48%,#f1e0d2 100%);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(40,10,14,.14)}
 .bub.partner{background:linear-gradient(165deg,#fff8f6 0%,#fbe6e4 50%,#f3cfd0 100%);color:#55192c}
-.bub.me{align-self:flex-end;border-radius:16px 16px 8px 16px;color:#fff8f3;text-shadow:0 1px 1px rgba(60,8,20,.28);
- background:linear-gradient(165deg,#e9a45c 0%,#cf7f36 46%,#ad6122 100%)}
-.app.charms .bub.me{background:linear-gradient(165deg,#e45d78 0%,#c93d5a 50%,#a82a48 100%)}
+.bub.me,.app.charms .bub.me{align-self:flex-end;border-radius:16px 16px 8px 16px;color:#fffaf4;text-shadow:0 1px 1px rgba(90,24,0,.28);
+ background:linear-gradient(165deg,#ff9a45 0%,#ff6a28 46%,#f04418 100%);
+ box-shadow:inset 0 1px 0 rgba(255,220,180,.55),0 2px 8px rgba(180,50,10,.28)}
+.bub img.shot{display:block;width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-top:8px}
 .bub .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .bub .acts button{font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(120,50,60,.10);color:#6e2434}
 .quick{display:flex;gap:8px;overflow-x:auto;flex:none;padding:8px 12px;margin:0;
@@ -174,11 +180,25 @@ em{font-family:SerifI,Georgia,serif;font-style:italic;color:var(--ta,var(--acc))
 .quick .tag{white-space:nowrap;flex:none;padding:8px 12px;border-radius:999px;color:#3e2612;font-weight:700;
  background:linear-gradient(170deg,#fdf3df 0%,#f4e0bd 100%);
  box-shadow:inset 0 1px 0 rgba(255,252,242,.9),0 1px 3px rgba(40,10,14,.12)}
-.comp{min-height:52px;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 14px;border-radius:16px;flex:none;
+.comp{min-height:52px;display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:16px;flex:none;position:relative;
  background:linear-gradient(170deg,#fffdfa 0%,#faf0e6 100%);color:#4a1e2a;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(40,10,14,.12)}
 .comp input{flex:1;min-width:0;font-size:15px}
 .comp .rb{border-radius:12px}
+.plus,.send{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;padding:0}
+.plus{background:linear-gradient(165deg,#fffdfb,#f3e4d6);color:#6a3a28;font-size:24px;line-height:1;font-weight:500;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(40,10,14,.16)}
+.send{background:radial-gradient(circle at 32% 28%,#ff8a72 0%,#f04438 42%,#d62828 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(120,10,10,.28),0 2px 6px rgba(160,20,20,.32)}
+.send svg{width:18px;height:18px;display:block}
+.addmenu{position:absolute;left:6px;bottom:58px;z-index:6;width:min(240px,78%);padding:8px;border-radius:14px;display:flex;flex-direction:column;gap:4px;
+ background:linear-gradient(170deg,#fffdfa,#f7eadc);color:#4a1e2a;box-shadow:0 8px 20px rgba(40,10,14,.18)}
+.addmenu button{text-align:left;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:700}
+.addmenu button:active{background:rgba(120,50,60,.08)}
+.portraits{display:flex;gap:12px}
+.portraits button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.portraits img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 1px 3px rgba(40,10,14,.2)}
+.portraits button.on img{outline:2px solid var(--acc);outline-offset:2px}
 .toolsbar{display:flex;gap:8px;justify-content:stretch;flex:none;margin-top:8px}
 .toolsbar .tag{flex:1;justify-content:center;display:flex;align-items:center;border-radius:var(--r-md)}
 

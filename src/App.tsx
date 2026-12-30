@@ -21,7 +21,20 @@ import {
 import { prepareFleece } from "./fleece";
 import { COLOR_THEMES, applyLookVars, resolveTheme, swatchPair, trayUrl, type IconSet, type Metal, type Mode } from "./look";
 import { clearState, loadState, msg, saveState, uid } from "./store";
-import type { AppState, Brought, ChatMsg, Closeness, Recap, Stage } from "./types";
+import type { AppState, Brought, ChatMsg, Closeness, PortraitId, Recap, Stage } from "./types";
+
+const PORTRAITS: { id: PortraitId; src: string; label: string }[] = [
+  { id: "woman", src: "/assets/portraits/woman.jpg", label: "Portrait one" },
+  { id: "man", src: "/assets/portraits/man.jpg", label: "Portrait two" },
+];
+
+function portraitSrc(id: PortraitId) {
+  return PORTRAITS.find((p) => p.id === id)?.src || PORTRAITS[0].src;
+}
+
+function otherPortrait(id: PortraitId): PortraitId {
+  return id === "woman" ? "man" : "woman";
+}
 import { Example, Icon, Plate, Press, Sheet, useToast } from "./ui";
 
 type View =
@@ -151,29 +164,31 @@ export default function App() {
     go("tool");
   };
 
-  const sendMain = (text: string) => {
+  const sendMain = (text: string, photo?: string) => {
     const t = text.trim();
-    if (!t) return;
-    const reply = coachReply(t, state.chat.length);
+    if (!t && !photo) return;
+    const line = t || "Photo";
+    const reply = coachReply(photo && !t ? "I added a photo. What should I notice?" : line, state.chat.length);
     patch((s) => ({
       ...s,
-      chat: [...s.chat, msg("me", t), msg("them", reply.text, reply.safety)],
+      chat: [...s.chat, { ...msg("me", line), photo }, msg("them", reply.text, reply.safety)],
     }));
     setDraft("");
   };
 
-  const sendCouple = (text: string) => {
+  const sendCouple = (text: string, photo?: string) => {
     const t = text.trim();
     if (state.safetyPause) {
       setToast("Not shared: Safety Pause is on");
       return;
     }
-    if (!t || state.couplePaused) return;
+    if ((!t && !photo) || state.couplePaused) return;
     const from = state.coupleTurn === "me" ? "me" : "partner";
-    const reply = coupleCoach(t);
+    const line = t || "Photo";
+    const reply = coupleCoach(line);
     patch((s) => ({
       ...s,
-      coupleChat: [...s.coupleChat, msg(from, t), msg("them", reply.text, reply.safety)],
+      coupleChat: [...s.coupleChat, { ...msg(from, line), photo }, msg("them", reply.text, reply.safety)],
       coupleTurn: s.coupleTurn === "me" ? "partner" : "me",
     }));
     setCoupleDraft("");
@@ -303,7 +318,7 @@ export default function App() {
               messages={state.chat}
               draft={draft}
               setDraft={setDraft}
-              onSend={() => sendMain(draft)}
+              onSend={(photo) => sendMain(draft, photo)}
               starters={shownStarters}
               more={moreStarters}
               onMore={() => setMoreStarters((v) => !v)}
@@ -350,7 +365,7 @@ export default function App() {
               icon={icon}
               draft={coupleDraft}
               setDraft={setCoupleDraft}
-              onSend={() => sendCouple(coupleDraft)}
+              onSend={(photo) => sendCouple(coupleDraft, photo)}
               topicId={topicId}
               onPause={() => patch({ couplePaused: !state.couplePaused })}
               onSkip={() => patch({ coupleTurn: state.coupleTurn === "me" ? "partner" : "me" })}
@@ -775,6 +790,128 @@ function Home({
   );
 }
 
+function Composer({
+  draft,
+  setDraft,
+  placeholder,
+  starters,
+  saved,
+  onSend,
+  onTools,
+  press,
+  mic,
+}: {
+  draft: string;
+  setDraft: (v: string) => void;
+  placeholder: string;
+  starters: string[];
+  saved: string[];
+  onSend: (photo?: string) => void;
+  onTools: () => void;
+  press: PressBits;
+  mic?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const [pick, setPick] = useState<"menu" | "starters" | "saved">("menu");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const addPhoto = (file: File | undefined) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") onSend(reader.result);
+      setOpen(false);
+      setPick("menu");
+    };
+    reader.readAsDataURL(file);
+  };
+  return (
+    <form
+      className="comp"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend();
+      }}
+    >
+      {open && (
+        <div className="addmenu">
+          {pick === "menu" && (
+            <>
+              <button type="button" onClick={() => fileRef.current?.click()}>Photo</button>
+              <button type="button" onClick={() => setPick("starters")}>Starter topic</button>
+              <button type="button" onClick={() => setPick("saved")}>Saved item or tool</button>
+            </>
+          )}
+          {pick === "starters" &&
+            (starters.length ? starters.slice(0, 4) : ["Help me prepare one honest conversation."]).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => {
+                  setDraft(s);
+                  setOpen(false);
+                  setPick("menu");
+                }}
+              >
+                {s}
+              </button>
+            ))}
+          {pick === "saved" && (
+            <>
+              {saved.slice(-3).map((text) => (
+                <button
+                  key={text}
+                  type="button"
+                  onClick={() => {
+                    setDraft(text);
+                    setOpen(false);
+                    setPick("menu");
+                  }}
+                >
+                  {text}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setPick("menu");
+                  onTools();
+                }}
+              >
+                Open tools
+              </button>
+            </>
+          )}
+        </div>
+      )}
+      <button
+        type="button"
+        className="plus press"
+        aria-label="Add content"
+        onClick={() => {
+          setOpen((v) => !v);
+          setPick("menu");
+        }}
+      >
+        +
+      </button>
+      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => addPhoto(e.target.files?.[0])} />
+      <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} />
+      {mic && (
+        <Press {...press} shape="round" className="rb" ariaLabel="Dictation" onClick={() => setDraft(draft || "I want to talk about how this week felt.")}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+        </Press>
+      )}
+      <button type="submit" className="send press" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3.4 11.2 20.2 4.2c.7-.3 1.4.4 1.1 1.1l-7 16.8c-.3.8-1.5.7-1.7-.1l-1.8-6.3-6.3-1.8c-.8-.2-.9-1.4-.1-1.7Z" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M10.8 14.7 20.4 5.2" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
+        </svg>
+      </button>
+    </form>
+  );
+}
+
 function ChatPane({
   title,
   subtitle,
@@ -804,7 +941,7 @@ function ChatPane({
   messages: ChatMsg[];
   draft: string;
   setDraft: (v: string) => void;
-  onSend: () => void;
+  onSend: (photo?: string) => void;
   starters: string[];
   more: boolean;
   onMore: () => void;
@@ -876,8 +1013,15 @@ function ChatPane({
       )}
       <div className="msgs">
         {messages.map((m) => (
-          <div key={m.id} className={`bub ${m.from}`}>
+          <div key={m.id} className={`msgrow ${m.from}`}>
+            {m.from === "me" ? (
+              <img className="face" alt="" src={portraitSrc(state.portrait)} />
+            ) : (
+              <span className="face badge">{icon("logo")}</span>
+            )}
+          <div className={`bub ${m.from}`}>
             {m.text}
+            {m.photo && <img className="shot" alt="" src={m.photo} />}
             {m.from === "them" && (
               <div className="acts">
                 {!m.safety && (
@@ -903,6 +1047,7 @@ function ChatPane({
               </div>
             )}
           </div>
+          </div>
         ))}
         <div ref={end} />
       </div>
@@ -916,21 +1061,17 @@ function ChatPane({
           {more ? "See fewer" : "See more"}
         </button>
       </div>
-      <form
-        className="comp"
-        onSubmit={(e) => {
-          e.preventDefault();
-          onSend();
-        }}
-      >
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Message…" />
-        <Press {...press} shape="round" className="rb" ariaLabel="Dictation" onClick={() => setDraft(draft || "I want to talk about how this week felt.")}>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
-        </Press>
-        <Press {...press} shape="round" slot={theme.cta} className="rb" type="submit" ariaLabel="Send">
-          ↑
-        </Press>
-      </form>
+      <Composer
+        draft={draft}
+        setDraft={setDraft}
+        placeholder="Message…"
+        starters={starters}
+        saved={state.advice.map((a) => a.text)}
+        onSend={onSend}
+        onTools={onTools}
+        press={press}
+        mic
+      />
       <div className="toolsbar">
         <Press {...press} shape="small" className="tag" onClick={onTools}>
           Tools
@@ -1018,7 +1159,7 @@ function CouplePane({
   icon: (n: string) => ReactNode;
   draft: string;
   setDraft: (v: string) => void;
-  onSend: () => void;
+  onSend: (photo?: string) => void;
   topicId: string | null;
   onPause: () => void;
   onSkip: () => void;
@@ -1043,27 +1184,29 @@ function CouplePane({
       )}
       <div className="msgs">
         {state.coupleChat.map((m) => (
-          <div key={m.id} className={`bub ${m.from}`}>
-            {m.text}
+          <div key={m.id} className={`msgrow ${m.from}`}>
+            {m.from === "them" ? (
+              <span className="face badge">{icon("logo")}</span>
+            ) : (
+              <img className="face" alt="" src={portraitSrc(m.from === "partner" ? otherPortrait(state.portrait) : state.portrait)} />
+            )}
+            <div className={`bub ${m.from}`}>
+              {m.text}
+              {m.photo && <img className="shot" alt="" src={m.photo} />}
+            </div>
           </div>
         ))}
       </div>
-      <form
-        className="comp"
-        onSubmit={(e) => {
-          e.preventDefault();
-          onSend();
-        }}
-      >
-        <input
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          placeholder={state.couplePaused ? "Paused" : state.coupleTurn === "me" ? "Your turn…" : "Partner's turn. Type as the demo partner."}
-        />
-        <Press {...press} shape="round" slot={theme.cta} className="rb" type="submit" ariaLabel="Send">
-          ↑
-        </Press>
-      </form>
+      <Composer
+        draft={draft}
+        setDraft={setDraft}
+        placeholder={state.couplePaused ? "Paused" : state.coupleTurn === "me" ? "Your turn…" : "Partner's turn. Type as the demo partner."}
+        starters={[]}
+        saved={state.advice.map((a) => a.text)}
+        onSend={onSend}
+        onTools={onTools}
+        press={press}
+      />
       <div className="toolsbar">
         <Press {...press} shape="small" className="tag" onClick={onPause}>
           {state.couplePaused ? "Resume" : "Pause"}
@@ -2021,6 +2164,17 @@ function Settings({
             </option>
           ))}
         </select>
+      </Plate>
+      <Plate theme={theme} shape="panel" className="panel">
+        <h3>Your portrait</h3>
+        <p className="muted">Shown beside your messages. Your partner uses the other portrait.</p>
+        <div className="portraits">
+          {PORTRAITS.map((p) => (
+            <button key={p.id} type="button" className={state.portrait === p.id ? "on" : ""} aria-label={p.label} aria-pressed={state.portrait === p.id} onClick={() => patch({ portrait: p.id })}>
+              <img src={p.src} alt="" />
+            </button>
+          ))}
+        </div>
       </Plate>
       <LookPicker state={state} theme={theme} press={press} patch={patch} />
       <Plate theme={theme} shape="panel" className="panel">

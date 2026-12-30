@@ -27,6 +27,7 @@ export function defaultState(): AppState {
     mode: "light",
     iconSet: "charms",
     metal: "gold",
+    portrait: "woman",
     lookChosen: false,
     sound: true,
     haptic: true,
@@ -108,7 +109,12 @@ export function loadState(): AppState {
 }
 
 export function saveState(state: AppState) {
-  localStorage.setItem(KEY, JSON.stringify(state));
+  const slim = {
+    ...state,
+    chat: state.chat.map(({ photo, ...rest }) => rest),
+    coupleChat: state.coupleChat.map(({ photo, ...rest }) => rest),
+  };
+  localStorage.setItem(KEY, JSON.stringify(slim));
 }
 
 export function clearState() {
